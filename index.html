@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BaladAPP | Ingressos</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #fff;
+            color: #111;
+        }
+
+        /* TOPO */
+        .topo {
+            height: 78px;
+            width: 100%;
+            background: #0754df;
+            display: flex;
+            align-items: center;
+            padding: 0 34px;
+            gap: 30px;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            width: 158px;
+            min-width: 158px;
+        }
+
+        .logo-marca {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .logo-icone {
+            font-size: 43px;
+            line-height: 35px;
+        }
+
+        .logo-texto {
+            font-size: 21px;
+        }
+
+        .logo-sub {
+            font-size: 7px;
+            margin-left: 66px;
+        }
+
+        .pesquisa {
+            width: 375px;
+            height: 45px;
+            background: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px 0 17px;
+        }
+
+        .pesquisa input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .lupa {
+            font-size: 29px;
+            color: #999;
+        }
+
+        .localizacao {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 55px;
+        }
+
+        .usuario {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .meus-ingressos {
+            width: 165px;
+            height: 47px;
+            background: white;
+            color: #0754df;
+            border: none;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .banner {
+            width: calc(100% - 68px);
+            height: 31px;
+            margin: 0 34px;
+            background: linear-gradient(90deg,#08a5b7,#00a7b8,#008fa7);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .conteudo {
+            padding: 34px 41px;
+        }
+
+        .titulo-area {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 27px;
+        }
+
+        .titulo {
+            font-size: 22px;
+            white-space: nowrap;
+            margin-right: 15px;
+        }
+
+        .linha {
+            height: 1px;
+            background: #c8c8c8;
+            flex: 1;
+        }
+
+        /* ÁREA DO EVENTO */
+        .area-evento {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+        }
+
+        .evento {
+            width: 307px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .evento-imagem {
+            width: 100%;
+            height: 150px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .evento-info {
+            height: 90px;
+            display: flex;
+            padding: 9px 15px;
+        }
+
+        .data {
+            width: 57px;
+            min-width: 57px;
+            text-align: center;
+            color: #0754df;
+            font-weight: bold;
+        }
+
+        .dia {
+            display: block;
+            font-size: 31px;
+        }
+
+        .mes {
+            display: block;
+            font-size: 12px;
+        }
+
+        .nome-evento {
+            font-size: 17px;
+            line-height: 22px;
+            font-weight: bold;
+        }
+
+        .cidade {
+            font-size: 14px;
+            color: #0754df;
+            margin-top: 3px;
+        }
+
+        /* CÓDIGO DE COMPRA */
+        .codigo-box {
+            width: 330px;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            padding: 22px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .codigo-box h2 {
+            color: #0754df;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .codigo-box p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 17px;
+        }
+
+        .codigo-box input {
+            width: 100%;
+            height: 44px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 0 12px;
+            font-size: 15px;
+            outline: none;
+            text-transform: uppercase;
+        }
+
+        .codigo-box input:focus {
+            border-color: #0754df;
+        }
+
+        .codigo-box button {
+            width: 100%;
+            height: 44px;
+            margin-top: 12px;
+            background: #0754df;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .codigo-box button:hover {
+            background: #0646b8;
+        }
+
+        #mensagem {
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* IFRAME */
+        #areaCadastro {
+            display: none;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        #areaCadastro h2 {
+            color: #0754df;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        #iframeCadastro {
+            width: 100%;
+            max-width: 600px;
+            height: 500px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            background: white;
+        }
+
+        @media(max-width: 800px) {
+
+            .topo {
+                height: auto;
+                padding: 15px;
+                flex-wrap: wrap;
+            }
+
+            .pesquisa {
+                width: 100%;
+                order: 3;
+            }
+
+            .localizacao,
+            .usuario {
+                display: none;
+            }
+
+            .area-evento {
+                flex-direction: column;
+            }
+
+            .codigo-box {
+                width: 307px;
+                max-width: 100%;
+            }
+
+            .banner {
+                width: calc(100% - 30px);
+                margin: 0 15px;
+            }
+
+            .conteudo {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topo">
+
+    <div class="logo">
+        <div class="logo-marca">
+            <span class="logo-icone">〽</span>
+            <span class="logo-texto">BaladAPP</span>
+        </div>
+        <span class="logo-sub">by ticketmaster</span>
+    </div>
+
+    <div class="pesquisa">
+        <input type="text" placeholder="Digite o evento que procura">
+        <span class="lupa">⌕</span>
+    </div>
+
+    <div class="localizacao">
+        <span>⌖</span>
+        <span>Qualquer lugar</span>
+    </div>
+
+    <div class="usuario">
+        <span>♟</span>
+        <span>OLÁ FABIANO CAETANO DA SILVA</span>
+    </div>
+
+    <button class="meus-ingressos">
+        MEUS INGRESSOS
+    </button>
+
+</header>
+
+<div class="banner"></div>
+
+<main class="conteudo">
+
+    <div class="titulo-area">
+        <h1 class="titulo">Vistos Recentemente</h1>
+        <div class="linha"></div>
+    </div>
+
+    <div class="area-evento">
+
+        <!-- EVENTO -->
+        <div class="evento">
+
+            <img src="show.jpg"
+                 alt="Barzim de Rock - Dino Fonseca"
+                 class="evento-imagem">
+
+            <div class="evento-info">
+
+                <div class="data">
+                    <span class="dia">05</span>
+                    <span class="mes">SET</span>
+                </div>
+
+                <div>
+                    <div class="nome-evento">
+                        Barzim de Rock - Dino<br>
+                        Fonseca
+                    </div>
+
+                    <div class="cidade">
+                        Fortaleza/CE
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CÓDIGO DE COMPRA -->
+        <div class="codigo-box">
+
+            <h2>Código de compra</h2>
+
+            <p>
+                Digite o código informado na sua compra para continuar.
+            </p>
+
+            <input
+                type="text"
+                id="codigoCompra"
+                placeholder="Digite o código"
+                maxlength="30"
+            >
+
+            <button onclick="validarCodigo()">
+                CONTINUAR
+            </button>
+
+            <div id="mensagem"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CADASTRO -->
+    <div id="areaCadastro">
+
+        <h2>Cadastro de integrante da mesa</h2>
+
+        <iframe
+            id="iframeCadastro"
+            src="cadastro.html"
+            title="Cadastro de integrante">
+        </iframe>
+
+    </div>
+
+</main>
+
+
+<script>
+
+    /*
+       ALTERE AQUI O CÓDIGO DE COMPRA.
+       Exemplo: BALADA2026
+    */
+
+    const CODIGO_CORRETO = "2026caet1201FOR";
+
+
+    function validarCodigo() {
+
+        const codigo = document
+            .getElementById("codigoCompra")
+            .value
+            .trim()
+            .toUpperCase();
+
+        const mensagem = document.getElementById("mensagem");
+        const areaCadastro = document.getElementById("areaCadastro");
+
+        if (codigo === "") {
+
+            mensagem.style.color = "red";
+            mensagem.innerHTML = "Digite o código de compra.";
+
+            return;
+        }
+
+        if (codigo !== CODIGO_CORRETO) {
+
+            mensagem.style.color = "red";
+            mensagem.innerHTML = "Código de compra inválido.";
+
+            areaCadastro.style.display = "none";
+
+            return;
+        }
+
+        mensagem.style.color = "green";
+        mensagem.innerHTML = "Código válido!";
+
+        areaCadastro.style.display = "block";
+
+        areaCadastro.scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+</script>
+
+</body>
+</html>
