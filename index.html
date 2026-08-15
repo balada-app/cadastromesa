@@ -227,7 +227,7 @@
             padding: 0 12px;
             font-size: 15px;
             outline: none;
-            text-transform: uppercase;
+            
         }
 
         .codigo-box input:focus {
@@ -447,10 +447,9 @@
     function validarCodigo() {
 
         const codigo = document
-            .getElementById("codigoCompra")
-            .value
-            .trim()
-            .toUpperCase();
+    .getElementById("codigoCompra")
+    .value
+    .trim();
 
         const mensagem = document.getElementById("mensagem");
         const areaCadastro = document.getElementById("areaCadastro");
